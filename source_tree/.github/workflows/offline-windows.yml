@@ -25,6 +25,12 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - name: Confirm build Python ABI
+        shell: pwsh
+        run: python -c "import sys; assert sys.version_info[:2] == (3, 11), sys.version; print(sys.version)"
       - name: Build model bundle and installer
         shell: pwsh
         run: ./build_tools/windows.ps1 -Edition "${{ inputs.edition }}"

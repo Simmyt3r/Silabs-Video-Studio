@@ -4,11 +4,11 @@ A personal-first Windows desktop application for creating animated videos offlin
 
 ## Development status
 
-This repository starts with the v0.3 source preview. It is not yet a finished Windows installer and does not yet contain bundled AI model weights. The source tests passed in the development environment (17 tests); this does not validate model inference or a clean offline Windows installation.
+This repository contains the v0.3 source preview. It is not yet a finished Windows installer, and the AI models have not yet been bundled or validated on a clean offline Windows PC. The source tests passed locally (17 tests); GitHub Actions also validated the initial source-package test workflow. These tests do not prove AI model inference or a clean Windows installation.
 
-## Source package
+## Source code
 
-Download `source/Silabs_Video_Studio_v0.3_Source.zip` from this repository and extract it to work with the full source tree. The package contains the Tkinter desktop app, scene/timeline tools, local renderer, model build scripts, installer utilities, documentation and tests.
+The browsable application source is in [source_tree/](source_tree/). A downloadable snapshot is also available at [source/Silabs_Video_Studio_v0.3_Source.zip](source/Silabs_Video_Studio_v0.3_Source.zip).
 
 ## Current capabilities
 
@@ -20,6 +20,8 @@ Download `source/Silabs_Video_Studio_v0.3_Source.zip` from this repository and e
 - Audio-level-driven mouth animation (not phoneme-accurate lip sync)
 - Split-package installer verification utilities
 
+The current mouth animation reacts to audio loudness; it is not phoneme-accurate lip synchronization. The editor is an early production tool, not a full non-destructive video editor.
+
 ## Planned offline AI stack
 
 - Qwen 2.5 3B Instruct GGUF — local script/storyboard generation
@@ -28,24 +30,35 @@ Download `source/Silabs_Video_Studio_v0.3_Source.zip` from this repository and e
 - Piper — offline narration
 - FFmpeg — rendering and media processing
 
-These are candidate integrations. Model revisions, licenses, dependency compatibility and GPU requirements must be verified before a model-containing release. No weights are committed to this repository.
+These are candidate integrations. Model revisions, licenses, dependency compatibility and GPU requirements must be verified before a model-containing release. No model weights are committed to this repository.
 
 ## Offline installer design
 
-GitHub Actions downloads pinned model files and dependencies during a trusted Windows build. It packages the application, models, embedded runtime and setup program into numbered volumes. The user downloads all release files over Wi-Fi once; installation and ordinary use are intended to work without internet. A Windows x64 self-hosted runner with substantial free disk space is currently required for the Professional build.
+GitHub Actions downloads pinned model files and dependencies during a trusted Windows build. It packages the application, models, embedded runtime and setup program into numbered volumes. You download all release files over Wi-Fi once; installation and normal use are intended to work without internet.
 
-## Important
+The manual build currently requires a trusted self-hosted Windows x64 runner labelled `animation-builder` with substantial free disk space (plan for at least 100 GiB for Professional). The runner has not yet been provisioned or used for a full build.
 
-Do not treat the source ZIP as the completed model-containing installer. The Windows build has not yet been run and validated on a clean disconnected machine. Review model redistribution licenses, pin revisions and dependencies, and complete `docs/ACCEPTANCE_TESTS.md` before publishing a production release.
+## Run the source preview
 
-## Quick start after extracting source
-
-Python 3.11+ is required for source development:
+Requirements: Python 3.11+, Pillow and imageio-ffmpeg.
 
 ```powershell
+cd source_tree
 python -m pip install Pillow imageio-ffmpeg
 python studio/app.py
-python -m unittest discover -s tests -v
 ```
 
-The editor and basic renderer work without AI models. AI generation requires the full local runtime and model bundle.
+Run tests:
+
+```powershell
+python -m unittest discover -s tests -v
+python -m compileall -q studio build_tools
+```
+
+The editor and basic renderer work without AI models. AI generation requires the complete local runtime and model bundle.
+
+## Release safety
+
+Do not treat the source ZIP as the completed model-containing installer. Review model redistribution licences, pin model and package revisions, test inference on supported hardware, and complete [docs/ACCEPTANCE_TESTS.md](source_tree/docs/ACCEPTANCE_TESTS.md) before publishing a production release. The build workflow creates a draft release for validation only.
+
+**Repository visibility:** this repository is currently public. Change it to private in GitHub Settings if you want the source restricted to your account.

@@ -14,3 +14,11 @@
 
 Known limits: no fully tested Windows installer yet, no phoneme-accurate lip sync, no articulated human face tracking, no actual model inference smoke tests, no professional nonlinear editing timeline.
 
+## Build hardening — 2026-11-28
+
+- Replaced the Qwen2.5 GGUF candidate with the official Qwen3 4B Q4_K_M GGUF under Apache-2.0; the previous Qwen2.5 GGUF repository used a non-commercial research license.
+- Added model-card license checks and stronger required-file checks for Stable Diffusion, Wan and Piper.
+- Added a reviewed model-lock input for reproducible model downloads.
+- Made the Windows Actions build explicitly use CPython 3.11.9 to match the embedded runtime ABI.
+- Raised conservative free-space targets to 50 GiB (Standard) and 150 GiB (Professional).
+- This remains source/build hardening only; no Windows installer or AI inference has yet been validated.

@@ -36,7 +36,7 @@ The build checks model-card license identifiers and records exact model revision
 
 GitHub Actions runs source tests, then a trusted self-hosted Windows x64 runner downloads model files and dependencies during the build. It packages the application, models, embedded runtime and setup program into numbered volumes. You download all release files over Wi-Fi once; installation and normal use are intended to work without internet.
 
-The manual build requires CPython 3.11.9, PowerShell 7, GitHub CLI, network access, a registered runner labelled `animation-builder`, and at least 50 GiB free for Standard / 150 GiB for Professional. The runner has not yet been provisioned or used for a full build. The workflow creates a draft release for validation, not a production release.
+Before choosing an edition, run [the Windows hardware preflight script](source_tree/build_tools/check_hardware.ps1) on the target PC. The manual build requires CPython 3.11.9, PowerShell 7, GitHub CLI, network access, a registered runner labelled `animation-builder`, and at least 50 GiB free for Standard / 150 GiB for Professional. The runner has not yet been provisioned or used for a full build. The workflow creates a draft release for validation, not a production release.
 
 ## Run the source preview
 

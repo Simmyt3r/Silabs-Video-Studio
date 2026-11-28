@@ -69,6 +69,8 @@ python -m compileall -q studio build_tools
 
 ## Build requirements
 
+Before selecting an edition, run `powershell -ExecutionPolicy Bypass -File .\build_tools\check_hardware.ps1` on the target Windows PC. It reports CPU, RAM, free disk and GPU details locally; it does not upload anything. Use that report to choose Standard or Professional.
+
 The manual **Offline Windows full bundle** workflow targets a trusted self-hosted Windows x64 runner labelled `animation-builder`, with PowerShell 7, GitHub CLI, network access and CPython 3.11.9. Plan for at least 50 GiB free for Standard and 150 GiB for Professional; actual requirements must be measured during the first Windows build. Do not expose this runner to untrusted pull requests. See [docs/BUILD_WINDOWS.md](docs/BUILD_WINDOWS.md).
 
 The workflow creates a **draft** release for validation. It is not production-ready: model revisions and package dependencies need to be pinned, model licenses reviewed, and the build must be run and tested on Windows. GitHub-hosted default runners are not assumed to have enough storage for the full Professional bundle.

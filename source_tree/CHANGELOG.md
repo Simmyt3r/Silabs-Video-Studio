@@ -21,4 +21,5 @@ Known limits: no fully tested Windows installer yet, no phoneme-accurate lip syn
 - Added a reviewed model-lock input for reproducible model downloads.
 - Made the Windows Actions build explicitly use CPython 3.11.9 to match the embedded runtime ABI.
 - Raised conservative free-space targets to 50 GiB (Standard) and 150 GiB (Professional).
+- Added a local Windows hardware preflight script for CPU, RAM, disk and GPU reporting.
 - This remains source/build hardening only; no Windows installer or AI inference has yet been validated.

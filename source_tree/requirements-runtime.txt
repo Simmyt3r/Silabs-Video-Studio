@@ -1,0 +1,12 @@
+llama-cpp-python
+piper-tts
+diffusers>=0.33,<1
+transformers>=4.49,<5
+accelerate>=1.4,<2
+safetensors
+sentencepiece
+protobuf
+imageio-ffmpeg
+imageio
+Pillow
+

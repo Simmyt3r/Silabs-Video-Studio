@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+payload/
+release/
+build/
+dist/
+*.spec
+python-embed.zip
+

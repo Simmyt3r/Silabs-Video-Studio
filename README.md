@@ -4,11 +4,11 @@ A personal-first Windows desktop application for creating animated videos offlin
 
 ## Development status
 
-This repository contains the v0.3 source preview. It is not yet a finished Windows installer, and the AI models have not yet been bundled or validated on a clean offline Windows PC. The source tests passed locally (17 tests); The latest GitHub Actions run also passed against the browsable source tree. These tests do not prove AI model inference or a clean Windows installation.
+The repository contains the v0.3 source preview plus build-hardening updates dated November 28, 2026. It is **not yet a finished Windows installer**. The AI model weights have not been bundled, and no clean Windows offline installation or AI inference run has been verified. All 17 source tests pass in the development environment; these tests do not prove model inference or Windows installer compatibility.
 
 ## Source code
 
-The browsable application source is in [source_tree/](source_tree/). A downloadable snapshot is also available at [source/Silabs_Video_Studio_v0.3_Source.zip](source/Silabs_Video_Studio_v0.3_Source.zip).
+The current, browsable source is in [source_tree/](source_tree/). The downloadable [v0.3 source archive](source/Silabs_Video_Studio_v0.3_Source.zip) is the earlier source snapshot; the latest build-hardening changes are in `source_tree/`.
 
 ## Current capabilities
 
@@ -22,21 +22,21 @@ The browsable application source is in [source_tree/](source_tree/). A downloada
 
 The current mouth animation reacts to audio loudness; it is not phoneme-accurate lip synchronization. The editor is an early production tool, not a full non-destructive video editor.
 
-## Planned offline AI stack
+## Selected offline AI stack
 
-- Qwen 2.5 3B Instruct GGUF — local script/storyboard generation
-- Stable Diffusion 1.5 — local image generation
-- Wan 2.1 T2V 1.3B — local video generation (Professional edition)
-- Piper — offline narration
+- Qwen3 4B Instruct GGUF Q4_K_M — storyboard and script generation (Apache-2.0)
+- Stable Diffusion 1.5 — image generation (CreativeML OpenRAIL-M)
+- Wan 2.1 T2V 1.3B — video generation (Professional edition; Apache-2.0)
+- Piper Lessac — offline narration (MIT)
 - FFmpeg — rendering and media processing
 
-These are candidate integrations. Model revisions, licenses, dependency compatibility and GPU requirements must be verified before a model-containing release. No model weights are committed to this repository.
+The build checks model-card license identifiers and records exact model revisions. Read [THIRD_PARTY_NOTICES.md](source_tree/THIRD_PARTY_NOTICES.md) and each downloaded model card/license before redistribution. No model weights are committed to this repository.
 
 ## Offline installer design
 
-GitHub Actions downloads pinned model files and dependencies during a trusted Windows build. It packages the application, models, embedded runtime and setup program into numbered volumes. You download all release files over Wi-Fi once; installation and normal use are intended to work without internet.
+GitHub Actions runs source tests, then a trusted self-hosted Windows x64 runner downloads model files and dependencies during the build. It packages the application, models, embedded runtime and setup program into numbered volumes. You download all release files over Wi-Fi once; installation and normal use are intended to work without internet.
 
-The manual build currently requires a trusted self-hosted Windows x64 runner labelled `animation-builder` with substantial free disk space (plan for at least 100 GiB for Professional). The runner has not yet been provisioned or used for a full build.
+The manual build requires CPython 3.11.9, PowerShell 7, GitHub CLI, network access, a registered runner labelled `animation-builder`, and at least 50 GiB free for Standard / 150 GiB for Professional. The runner has not yet been provisioned or used for a full build. The workflow creates a draft release for validation, not a production release.
 
 ## Run the source preview
 
@@ -59,6 +59,6 @@ The editor and basic renderer work without AI models. AI generation requires the
 
 ## Release safety
 
-Do not treat the source ZIP as the completed model-containing installer. Review model redistribution licences, pin model and package revisions, test inference on supported hardware, and complete [docs/ACCEPTANCE_TESTS.md](source_tree/docs/ACCEPTANCE_TESTS.md) before publishing a production release. The build workflow creates a draft release for validation only.
+Do not treat the source ZIP as the completed model-containing installer. Review model redistribution licenses, pin model and package revisions, test inference on supported hardware, and complete [the acceptance checklist](source_tree/docs/ACCEPTANCE_TESTS.md) before publishing a production release.
 
 **Repository visibility:** this repository is currently public. Change it to private in GitHub Settings if you want the source restricted to your account.

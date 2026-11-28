@@ -27,16 +27,22 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - name: Confirm build Python ABI
+        shell: pwsh
+        working-directory: source_tree
+        run: python -c "import sys; assert sys.version_info[:2] == (3, 11), sys.version; print(sys.version)"
       - name: Build model bundle and installer
         shell: pwsh
         working-directory: source_tree
         run: ./build_tools/windows.ps1 -Edition "${{ inputs.edition }}"
       - name: Publish draft release for validation
         shell: pwsh
-        working-directory: source_tree
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "offline-${{ inputs.edition }}-${{ github.run_id }}-${{ github.run_attempt }}"
           gh release create $tag --draft --title "Silabs Video Studio offline preview $tag" --notes "Experimental Windows x64 build. Download Setup.exe, manifest.json and every numbered .bin file into the same folder. Validate on a disconnected Windows machine before publishing."
-          Get-ChildItem release -File | ForEach-Object { gh release upload $tag $_.FullName; if ($LASTEXITCODE -ne 0) { throw 'Upload failed' } }
+          Get-ChildItem source_tree/release -File | ForEach-Object { gh release upload $tag $_.FullName; if ($LASTEXITCODE -ne 0) { throw 'Upload failed' } }

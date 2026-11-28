@@ -4,7 +4,7 @@ A personal-first Windows desktop application for creating animated videos offlin
 
 ## Development status
 
-This repository contains the v0.3 source preview. It is not yet a finished Windows installer, and the AI models have not yet been bundled or validated on a clean offline Windows PC. The source tests passed locally (17 tests); GitHub Actions also validated the initial source-package test workflow. These tests do not prove AI model inference or a clean Windows installation.
+This repository contains the v0.3 source preview. It is not yet a finished Windows installer, and the AI models have not yet been bundled or validated on a clean offline Windows PC. The source tests passed locally (17 tests); The latest GitHub Actions run also passed against the browsable source tree. These tests do not prove AI model inference or a clean Windows installation.
 
 ## Source code
 

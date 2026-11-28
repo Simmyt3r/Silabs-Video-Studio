@@ -25,8 +25,8 @@ def run(task):
         render_timeline(Path(task['project']),task['scenes'],out,width=task.get('width',1280),height=task.get('height',720),characters=task.get('characters',[]))
     elif kind in ('script','storyboard'):
         from llama_cpp import Llama
-        model=Llama(model_path=str(required(MODELS/'qwen/qwen2.5-3b-instruct-q4_k_m.gguf')),n_ctx=4096,n_gpu_layers=0,verbose=False)
-        result=model.create_chat_completion(messages=[{'role':'system','content':('Return only JSON with a scenes array. Each scene has title, visual, dialogue, duration (seconds, 2–20), motion (still, zoom-in, zoom-out, pan-left, pan-right). Create 3–8 scenes.' if kind=='storyboard' else 'You are an animation director. Write a concise ordered storyboard including each scene, visual description, action and dialogue.')},{'role':'user','content':prompt}],max_tokens=1400)
+        model=Llama(model_path=str(required(MODELS/'qwen/Qwen3-4B-Q4_K_M.gguf')),n_ctx=8192,n_gpu_layers=0,verbose=False)
+        result=model.create_chat_completion(messages=[{'role':'system','content':('Return only JSON with a scenes array. Each scene has title, visual, dialogue, duration (seconds, 2–20), motion (still, zoom-in, zoom-out, pan-left, pan-right). Create 3–8 scenes.' if kind=='storyboard' else 'You are an animation director. Write a concise ordered storyboard including each scene, visual description, action and dialogue.')},{'role':'user','content':prompt+'\n/no_think'}],max_tokens=1800,temperature=0.7,top_p=0.8)
         content=result['choices'][0]['message']['content']
         if kind=='storyboard':
             try: from .timeline import from_storyboard
@@ -71,4 +71,3 @@ def run(task):
     print(str(out),flush=True)
 
 if __name__=='__main__': run(json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')))
-

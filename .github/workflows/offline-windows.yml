@@ -17,26 +17,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -c "from zipfile import ZipFile; ZipFile('source/Silabs_Video_Studio_v0.3_Source.zip').extractall('src')"
       - run: python -m pip install Pillow imageio-ffmpeg
-        working-directory: src
+        working-directory: source_tree
       - run: python -m unittest discover -s tests -v
-        working-directory: src
+        working-directory: source_tree
   build:
     needs: test
     runs-on: [self-hosted, Windows, X64, animation-builder]
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-      - name: Extract source
-        run: python -c "from zipfile import ZipFile; ZipFile('source/Silabs_Video_Studio_v0.3_Source.zip').extractall('src')"
       - name: Build model bundle and installer
         shell: pwsh
-        working-directory: src
+        working-directory: source_tree
         run: ./build_tools/windows.ps1 -Edition "${{ inputs.edition }}"
       - name: Publish draft release for validation
         shell: pwsh
-        working-directory: src
+        working-directory: source_tree
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
